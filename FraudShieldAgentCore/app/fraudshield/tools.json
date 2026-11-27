@@ -1,0 +1,40 @@
+
+[
+  {
+    "name": "assess_transaction",
+    "description": "Analyze a simulated financial transaction using FraudShield's deterministic risk engine. This tool only assesses risk. It cannot approve, block, transfer, or authorize payments.",
+    "inputSchema": {
+      "type": "object",
+      "description": "Simulated transaction details. Do not include account numbers, passwords, or sensitive financial credentials.",
+      "properties": {
+        "transaction_id": {
+          "type": "string",
+          "description": "A simulated transaction reference, such as TXN-2001."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The simulated transaction amount."
+        },
+        "new_device": {
+          "type": "boolean",
+          "description": "Whether the transaction originates from a new device."
+        },
+        "unusual_location": {
+          "type": "boolean",
+          "description": "Whether the transaction originates from an unusual location."
+        },
+        "rapid_transactions": {
+          "type": "boolean",
+          "description": "Whether multiple transactions occurred within a short period."
+        }
+      },
+      "required": [
+        "transaction_id",
+        "amount",
+        "new_device",
+        "unusual_location",
+        "rapid_transactions"
+      ]
+    }
+  }
+]

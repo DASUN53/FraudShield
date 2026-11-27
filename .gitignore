@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.aws/
+*.log
+lambda-response.json
+test-event.json
+fraudshield-lambda.zip
+cdk.out/
+.streamlit/secrets.toml
