@@ -8,6 +8,13 @@ import boto3
 import streamlit as st
 import pandas as pd
 
+from database import (
+    initialize_database,
+    save_transaction,
+    get_transactions,
+    clear_transactions,
+)
+
 # ---------------- PAGE CONFIG ----------------
 
 st.set_page_config(
@@ -18,8 +25,10 @@ st.set_page_config(
 
 # ---------------- SESSION STATE ----------------
 
+initialize_database()
+
 if "history" not in st.session_state:
-    st.session_state.history = []
+    st.session_state.history = get_transactions()
 
 if "last_result" not in st.session_state:
     st.session_state.last_result = None
@@ -98,17 +107,27 @@ with st.sidebar:
     st.caption(f"Function: {FUNCTION}")
 
     if st.button("Clear Transaction History"):
+        clear_transactions()
         st.session_state.history = []
         st.session_state.last_result = None
         st.rerun()
 
 # ---------------- HELPERS ----------------
 
+
 def invoke_lambda(payload):
-    session = boto3.Session(
-        profile_name=PROFILE,
-        region_name=REGION
-    )
+    if "aws" in st.secrets:
+        session = boto3.Session(
+            aws_access_key_id=st.secrets["aws"]["aws_access_key_id"],
+            aws_secret_access_key=st.secrets["aws"]["aws_secret_access_key"],
+            region_name=REGION
+        )
+    else:
+        session = boto3.Session(
+            profile_name=PROFILE,
+            region_name=REGION
+        )
+
     client = session.client("lambda")
 
     response = client.invoke(
@@ -139,7 +158,8 @@ def save_result(result):
         "payment_authorized": result["payment_authorized"]
     }
 
-    st.session_state.history.insert(0, record)
+    save_transaction(result, record["time"])
+    st.session_state.history = get_transactions()
     st.session_state.last_result = result
 
 
@@ -403,8 +423,7 @@ elif page == "About":
 
     **Prototype limitation**
 
-    Transaction history is stored in the dashboard's current session.
-    It is not a persistent database.
+    Transaction history is stored persistently in a local SQLite database.
     """)
 
 # ---------------- FOOTER ----------------
