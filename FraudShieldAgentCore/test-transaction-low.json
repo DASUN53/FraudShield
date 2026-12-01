@@ -1,0 +1,7 @@
+{
+  "transaction_id": "TXN-2002",
+  "amount": 100,
+  "new_device": false,
+  "unusual_location": false,
+  "rapid_transactions": false
+}

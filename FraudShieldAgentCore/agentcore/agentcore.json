@@ -29,5 +29,10 @@
   ],
   "policyEngines": [],
   "configBundles": [],
-  "harnesses": []
+  "harnesses": [
+    {
+      "name": "fraudshield",
+      "path": "app/fraudshield"
+    }
+  ]
 }

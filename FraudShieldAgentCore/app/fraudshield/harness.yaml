@@ -20,18 +20,19 @@ model:
 
 # Add tools alongside the harness's built-in shell and file operations.
 # https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_HarnessTool.html
-tools: []
-# To add a remote MCP tool, replace [] with:
-# tools:
-#   - name: research
-#     type: remote_mcp
-#     config:
-#       remoteMcp:
-#         url: https://mcp.example.com/mcp
+tools:
+  - type: agentcore_gateway
+    name: fs
+    config:
+      agentCoreGateway:
+        gatewayArn: arn:aws:bedrock-agentcore:ap-southeast-1:416107214349:gateway/fraudshieldagentcore-default-fraudshield-gateway-wezxsbcqgu
+        outboundAuth:
+          awsIam: {}
 
 # "*" permits all available tools, including built-in tools.
 # https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html
-allowedTools: []
+allowedTools:
+  - "@fs/FraudShieldLambdaTarget___assess_transaction"
 
 # Load skills from S3, Git, container files, or bundled AWS skills.
 # https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html
@@ -104,8 +105,3 @@ tags: {}
 # CLI project build settings are not CreateHarness properties.
 # dockerfile: Dockerfile
 # For VPC Dockerfile builds, also supply networkConfig.vpcId.
-environment:
-  agentCoreRuntimeEnvironment:
-    lifecycleConfiguration:
-      idleRuntimeSessionTimeout: 60
-      maxLifetime: 3600

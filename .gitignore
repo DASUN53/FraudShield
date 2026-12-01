@@ -13,3 +13,16 @@ test-event.json
 fraudshield-lambda.zip
 cdk.out/
 .streamlit/secrets.toml
+
+# AgentCore local state and environment files
+**/.env*
+FraudShieldAgentCore/agentcore/.cli/
+
+# Temporary backups
+*.bak
+*.backup
+*.pre-*
+*.legacy*
+
+# Local databases
+*.db

@@ -10,3 +10,20 @@ lambda-response.json
 lambda-low-response.json
 lambda-review-response.json
 *.db
+
+# Local environment files and secrets
+.env*
+!.env.example
+**/.env*
+
+# AgentCore local CLI state
+agentcore/.cli/
+
+# Temporary backups
+*.bak
+*.backup
+*.pre-*
+
+# Local databases and generated files
+*.db
+cdk-bootstrap-template.json
