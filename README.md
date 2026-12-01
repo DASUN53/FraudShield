@@ -151,3 +151,25 @@ FraudShield is a hackathon prototype using simulated transaction data. Its class
 ## Hackathon
 
 Built for **Agents, your rules: Bedrock Managed Agents Build**.
+
+## Application Screenshots
+
+### FraudShield Dashboard
+
+![FraudShield Dashboard](docs/screenshots/dashboard.png)
+
+### Transaction Risk Assessment – Example 1
+
+![Transaction Assessment 1](docs/screenshots/transaction-assessment-1.png)
+
+### Transaction Risk Assessment – Example 2
+
+![Transaction Assessment 2](docs/screenshots/transaction-assessment-2.png)
+
+### Amazon Bedrock AgentCore Harness
+
+![AgentCore Harness](docs/screenshots/agentcore-harness.png)
+
+### Amazon Bedrock AgentCore Gateway
+
+![AgentCore Gateway](docs/screenshots/agentcore-gateway.png)
