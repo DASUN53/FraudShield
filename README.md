@@ -1,17 +1,13 @@
 # 🛡️ FraudShield – Financial Transaction Risk Intelligence
 
-\<p align="center">
-&#x20; \<strong>Intelligent Financial Protection Through Explainable Risk Assessment\</strong>
-\</p>
+**Intelligent Financial Protection Through Explainable Risk Assessment**
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/AWS-Lambda-orange?logo=awslambda](https://img.shields.io/badge/AWS-Lambda-orange?logo=awslambda)" />
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.12-blue?logo=python](https://img.shields.io/badge/Python-3.12-blue?logo=python)" />
-&#x20; \<img src="[https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit)" />
-&#x20; \<img src="[https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)" />
-&#x20; \<img src="[https://img.shields.io/badge/Region-ap--southeast--1-yellow](https://img.shields.io/badge/Region-ap--southeast--1-yellow)" />
-&#x20; \<img src="[https://img.shields.io/badge/Status-Hackathon%20Prototype-success](https://img.shields.io/badge/Status-Hackathon%20Prototype-success)" />
-\</p>
+![AWS Lambda](https://img.shields.io/badge/AWS-Lambda-orange?logo=awslambda)
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)
+![AWS Region](https://img.shields.io/badge/Region-ap--southeast--1-yellow)
+![Status](https://img.shields.io/badge/Status-Hackathon%20Prototype-success)
 
 ---
 
