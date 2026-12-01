@@ -104,3 +104,8 @@ tags: {}
 # CLI project build settings are not CreateHarness properties.
 # dockerfile: Dockerfile
 # For VPC Dockerfile builds, also supply networkConfig.vpcId.
+environment:
+  agentCoreRuntimeEnvironment:
+    lifecycleConfiguration:
+      idleRuntimeSessionTimeout: 60
+      maxLifetime: 3600

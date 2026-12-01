@@ -8,13 +8,26 @@
   "credentials": [],
   "evaluators": [],
   "onlineEvalConfigs": [],
-  "agentCoreGateways": [],
+  "agentCoreGateways": [
+    {
+      "name": "fraudshield-gateway",
+      "protocolType": "MCP",
+      "targets": [
+        {
+          "name": "FraudShieldLambdaTarget",
+          "targetType": "lambdaFunctionArn",
+          "lambdaFunctionArn": {
+            "lambdaArn": "arn:aws:lambda:ap-southeast-1:416107214349:function:fraudshield-assess-transaction",
+            "toolSchemaFile": "app/fraudshield/tools.json"
+          }
+        }
+      ],
+      "authorizerType": "AWS_IAM",
+      "enableSemanticSearch": false,
+      "exceptionLevel": "NONE"
+    }
+  ],
   "policyEngines": [],
   "configBundles": [],
-  "harnesses": [
-    {
-      "name": "fraudshield",
-      "path": "app/fraudshield"
-    }
-  ]
+  "harnesses": []
 }
